@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>com.cattatime.Catatime</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>ISC</project_license>
+  <name>Catatime</name>
+  <summary>Get instant gratification while you code</summary>
+  <description>
+    <p>Catatime is built around the idea of filling your (coding) cup. When Hackatime/fulfillment is slow, Catatime can at least give you a little bit of instant gratification.</p>
+    <p>Each time you reach a goal and successfully fill your cup, your cat friend will bring back some coins to spend on trinkets and accessories.</p>
+    <ul>
+      <li>Set a goal for daily Hackatime hours</li>
+      <li>Spend the coins you earn</li>
+      <li>Accessorize your cat the way that you want to</li>
+    </ul>
+  </description>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <url type="homepage">https://github.com/joysudo/catatime</url>
+</component>

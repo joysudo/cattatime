@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Catatime
+Exec=cattatime
+Icon=com.cattatime.Catatime
+Terminal=false
+Categories=Utility;
+StartupWMClass=Catatime
+
+[Desktop Action new-window]
+Name=New Window
+Exec=cattatime
