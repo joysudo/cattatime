@@ -27,3 +27,5 @@ The entire project was conceptualized, built, and shipped during Hack Club’s *
 *(stop playing with [Mina Hou], you know that [she’s] known for the [pink] bob...)*
 
 > Note: To sync with Hackatime, Catatime requires your Slack ID. If you're a member of Hack Club, you can find more info in the #what-is-my-slack-id channel.
+
+![](https://cdn.hackclub.com/019fa20e-2f8a-77a1-9716-3ba491dedfa3/image.png)
