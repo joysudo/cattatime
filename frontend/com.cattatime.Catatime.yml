@@ -1,0 +1,32 @@
+app-id: com.cattatime.Catatime
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: cattatime
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=x11
+  - --device=dri
+  - --filesystem=host
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: cattatime
+    buildsystem: simple
+    build-options:
+      env:
+        XDG_CACHE_HOME: /run/build/cattatime/flatpak-node/cache
+        npm_config_cache: /run/build/cattatime/flatpak-node/npm-cache
+    build-commands:
+      - npm install
+      - npm run build:unpack
+      - install -Dm755 dist/linux-unpacked/cattatime /app/bin/cattatime
+      - install -Dm644 com.cattatime.Catatime.desktop /app/share/applications/
+      - install -Dm644 com.cattatime.Catatime.metainfo.xml /app/share/metainfo/
+    sources:
+      - type: dir
+        path: .
