@@ -1,0 +1,52 @@
+name: Build on Commit
+
+on:
+  push:
+    branches: [master, main]
+
+jobs:
+  build-on-commit:
+    name: Build Latest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache frontend dependencies
+        uses: actions/cache@v3
+        with:
+          path: frontend/node_modules
+          key: node-frontend-${{ hashFiles('frontend/package-lock.json') }}
+          restore-keys: |
+            node-frontend-
+
+      - name: Cache backend dependencies
+        uses: actions/cache@v3
+        with:
+          path: backend/node_modules
+          key: node-backend-${{ hashFiles('backend/package-lock.json') }}
+          restore-keys: |
+            node-backend-
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup and verify backend
+        working-directory: backend
+        run: |
+          npm ci
+          node -c index.js
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: catatime-build-${{ github.sha }}
+          path: frontend/out
+          retention-days: 7
